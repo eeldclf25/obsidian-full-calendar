@@ -136,7 +136,7 @@ export class CalendarView extends ItemView {
                             info.event.id
                         );
                     } else {
-                        launchEditModal(this.plugin, info.event.id);
+                        launchEditModal(this.app, this.plugin, info.event.id);
                     }
                 } catch (e) {
                     if (e instanceof Error) {
@@ -164,7 +164,7 @@ export class CalendarView extends ItemView {
                         this.plugin.settings.clickToCreateEventFromMonthView ||
                         viewType !== "dayGridMonth"
                     ) {
-                        launchCreateModal(this.plugin, partialEvent);
+                        launchCreateModal(this.app, this.plugin, partialEvent);
                     } else {
                         this.fullCalendarView?.changeView("timeGridDay");
                         this.fullCalendarView?.gotoDate(start);

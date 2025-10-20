@@ -7,7 +7,10 @@ import { openFileForEvent } from "./actions";
 import { EditEvent } from "./components/EditEvent";
 import ReactModal from "./ReactModal";
 
+import { App } from "obsidian";
+
 export function launchCreateModal(
+    app: App,
     plugin: FullCalendarPlugin,
     partialEvent: Partial<OFCEvent>
 ) {
@@ -20,7 +23,7 @@ export function launchCreateModal(
                 name: cal.name,
             };
         });
-    new ReactModal(plugin.app, async (closeModal) =>
+    new ReactModal(app, async (closeModal) =>
         React.createElement(EditEvent, {
             initialEvent: partialEvent,
             calendars,
@@ -41,7 +44,11 @@ export function launchCreateModal(
     ).open();
 }
 
-export function launchEditModal(plugin: FullCalendarPlugin, eventId: string) {
+export function launchEditModal(
+    app: App,
+    plugin: FullCalendarPlugin,
+    eventId: string
+) {
     const eventToEdit = plugin.cache.getEventById(eventId);
     if (!eventToEdit) {
         throw new Error("Cannot edit event that doesn't exist.");
@@ -60,7 +67,7 @@ export function launchEditModal(plugin: FullCalendarPlugin, eventId: string) {
 
     const calIdx = calendars.findIndex(({ id }) => id === calId);
 
-    new ReactModal(plugin.app, async (closeModal) =>
+    new ReactModal(app, async (closeModal) =>
         React.createElement(EditEvent, {
             initialEvent: eventToEdit,
             calendars,
