@@ -66,7 +66,7 @@ export default class FullCalendarPlugin extends Plugin {
             .getLeavesOfType(FULL_CALENDAR_VIEW_TYPE)
             .filter((l) => (l.view as CalendarView).inSidebar === false);
         if (leaves.length === 0) {
-            const leaf = this.app.workspace.getLeaf("tab");
+            const leaf = this.app.workspace.getLeaf("window");
             await leaf.setViewState({
                 type: FULL_CALENDAR_VIEW_TYPE,
                 active: true,

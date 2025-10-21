@@ -156,14 +156,15 @@ export function renderCalendar(
         eventSources,
         eventClick,
 
-        selectable: select && true,
-        selectMirror: select && true,
-        select:
-            select &&
-            (async (info) => {
-                await select(info.start, info.end, info.allDay, info.view.type);
-                info.view.calendar.unselect();
-            }),
+        // selectable: select && true,
+        // selectMirror: select && true,
+        // select:
+        //     select &&
+        //     (async (info) => {
+        //         console.log("aaaa : " + info.start + "=======" + info.end);
+        //         await select(info.start, info.end, info.allDay, info.view.type);
+        //         info.view.calendar.unselect();
+        //     }),
 
         editable: modifyEvent && true,
         eventDrop: modifyEventCallback,
@@ -222,5 +223,22 @@ export function renderCalendar(
         longPressDelay: 250,
     });
     cal.render();
+    containerEl.addEventListener('click', async function(e : MouseEvent) {
+        if (e.target instanceof Element) {
+            const dayCell = e.target.closest('.fc-daygrid-day, .fc-timegrid-slot');
+            if (dayCell && select) {
+                if (dayCell.classList.contains('fc-daygrid-day')) {
+                    const dateStr = dayCell.getAttribute('data-date');
+                    if (dateStr) {
+                        const startDate = new Date(dateStr);
+                        startDate.setHours(0, 0, 0, 0);
+                        const endDate = new Date(startDate);
+                        endDate.setDate(endDate.getDate() + 1);
+                        await select(startDate, endDate, true, cal.view.type);
+                    }
+                }
+            }
+        }
+    });
     return cal;
 }
